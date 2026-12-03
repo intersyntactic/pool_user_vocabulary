@@ -1,8 +1,9 @@
 name: is_pool_user_vocabulary
 description: >-
-  The OS users a trajectory is handed from the box's pools: the loop user
-  its agent loop runs as, and the suit its programs run as.
-version: 0.1.0
+  The OS users a trajectory is handed, from the box's pools or root
+  alone: the loop user its agent loop runs as, and the suit its programs
+  run as.
+version: 0.2.0
 repository: https://github.com/intersyntactic/pool_user_vocabulary
 
 environment:

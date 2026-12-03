@@ -5,6 +5,21 @@ void main() {
   test('a pool user is read back from its name', () {
     expect(LoopUser.parse('loop-7')?.name, 'loop-7');
     expect(Suit.parse('suit-1')?.name, 'suit-1');
+    expect(LoopUser.parse('loop-7'), isA<PooledLoopUser>());
+    expect(Suit.parse('suit-1'), isA<PooledSuit>());
+  });
+
+  test('root is the one user, as loop user and as suit', () {
+    expect(LoopUser.parse('root'), same(OneUser.root));
+    expect(Suit.parse('root'), same(OneUser.root));
+    expect(OneUser.parse('root'), same(OneUser.root));
+    expect(OneUser.root.name, 'root');
+  });
+
+  test('root is never a pooled user', () {
+    expect(PooledLoopUser.parse('root'), isNull);
+    expect(PooledSuit.parse('root'), isNull);
+    expect(OneUser.parse('suit-1'), isNull);
   });
 
   test('anything else is null, never a throw', () {
@@ -14,6 +29,10 @@ void main() {
       'loop-',
       'loop-1\n',
       'suit-3',
+      'Root',
+      'root\n',
+      ' root',
+      '',
       // Matches the digits, but is too long for an int.
       'loop-99999999999999999999',
     ]) {
@@ -26,5 +45,14 @@ void main() {
   test('a suit and a loop user with the same number are not equal', () {
     expect(Suit.parse('suit-3'), Suit.parse('suit-3'));
     expect(Suit.parse('suit-3'), isNot(LoopUser.parse('loop-3')));
+  });
+
+  test('every suit is pooled or the one user', () {
+    String kind(Suit suit) => switch (suit) {
+      PooledSuit() => 'pooled',
+      OneUser() => 'one',
+    };
+    expect(kind(Suit.parse('suit-2')!), 'pooled');
+    expect(kind(OneUser.root), 'one');
   });
 }
