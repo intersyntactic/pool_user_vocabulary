@@ -1,6 +1,6 @@
-// The OS users loop_launcher hands a trajectory: on a pooled box, one from
+// The OS users deck_chief hands a trajectory: on a pooled box, one from
 // each pool infra made ahead of time; on a one-user box, root as both.
-// loop_launcher names them in a trajectory's `assigned` entry; the airlock
+// deck_chief names them in a trajectory's `assigned` entry; the airlock
 // and the drivers read them back.
 
 /// The OS user a trajectory's agent loop runs as: a [PooledLoopUser], or

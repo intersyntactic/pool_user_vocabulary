@@ -23,7 +23,7 @@ Each is read with `parse`, which returns null for anything else.
 `LoopUser.parse` and `Suit.parse` take a pooled name (the pool's prefix, a hyphen and a
 number from 1 with no leading zero) or `root`; `PooledLoopUser.parse`,
 `PooledSuit.parse` and `OneUser.parse` take only their own case. On the
-wire each is its `name` as a JSON string. loop_launcher writes both in a
+wire each is its `name` as a JSON string. deck_chief writes both in a
 trajectory's `assigned` entry; the airlock and the drivers read them back.
 
 It holds types and does nothing, and depends on nothing but `dart:core`.
