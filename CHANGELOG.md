@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Renamed to is_trajectory_os_user_vocabulary. This release exports that
+  package's types, so each is one type under either name.
+  `PooledLoopUser` and `PooledSuit` are now typedefs for `NumberedLoopUser`
+  and `NumberedSuit`.
+
 ## 0.2.0
 
 - `LoopUser` and `Suit` are sealed, each a pooled case (`PooledLoopUser`,
