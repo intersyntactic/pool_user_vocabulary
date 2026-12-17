@@ -1,10 +1,10 @@
-// The OS users deck_chief hands a trajectory: on a pooled box, one from
-// each pool infra made ahead of time; on a one-user box, root as both.
-// deck_chief names them in a trajectory's `assigned` entry; the airlock
-// and the drivers read them back.
+// The OS users deck_chief hands a trajectory: on a box with numbered users,
+// a loop user and a suit infra made ahead of time; on a one-user box, root
+// as both. deck_chief names them in a trajectory's `assigned` entry; the
+// airlock and the drivers read them back.
 
-/// The OS user a trajectory's agent loop runs as: a [PooledLoopUser], or
-/// the [OneUser] on a box that has no pools.
+/// The OS user a trajectory's agent loop runs as: a
+/// [NumberedLoopUser], or the [OneUser] on a box that has no numbered users.
 sealed class LoopUser {
   /// The OS user's name.
   String get name;
@@ -12,29 +12,29 @@ sealed class LoopUser {
   /// [s] as a loop user: `loop-<n>` with n from 1, or `root`; null for
   /// anything else.
   static LoopUser? parse(String s) =>
-      OneUser.parse(s) ?? PooledLoopUser.parse(s);
+      OneUser.parse(s) ?? NumberedLoopUser.parse(s);
 }
 
 /// The identity one trajectory wears: its programs run as it, and its file
-/// driver carries out the file grants that name it. A [PooledSuit], or the
-/// [OneUser] on a box that has no pools.
+/// driver carries out the file grants that name it. A [NumberedSuit], or the
+/// [OneUser] on a box that has no numbered users.
 sealed class Suit {
   /// The OS user's name.
   String get name;
 
   /// [s] as a suit: `suit-<n>` with n from 1, or `root`; null for anything
   /// else.
-  static Suit? parse(String s) => OneUser.parse(s) ?? PooledSuit.parse(s);
+  static Suit? parse(String s) => OneUser.parse(s) ?? NumberedSuit.parse(s);
 }
 
-/// A user from the loop pool, `loop-<n>`, one per running loop. It holds no
+/// The loop user `loop-<n>`, one per running loop. It holds no
 /// sign-in and owns no files.
-final class PooledLoopUser extends _Numbered implements LoopUser {
-  PooledLoopUser._(super.n);
+final class NumberedLoopUser extends _Numbered implements LoopUser {
+  NumberedLoopUser._(super.n);
 
-  /// [s] as a pooled loop user; null unless it is `loop-<n>`, n from 1.
-  static PooledLoopUser? parse(String s) => switch (_numbered('loop', s)) {
-    final n? => PooledLoopUser._(n),
+  /// [s] as a numbered loop user; null unless it is `loop-<n>`, n from 1.
+  static NumberedLoopUser? parse(String s) => switch (_numbered('loop', s)) {
+    final n? => NumberedLoopUser._(n),
     null => null,
   };
 
@@ -42,14 +42,14 @@ final class PooledLoopUser extends _Numbered implements LoopUser {
   String get name => 'loop-$n';
 }
 
-/// A user from the suit pool, `suit-<n>`. Only a pooled suit is wiped
-/// between trajectories: its processes killed and its home emptied.
-final class PooledSuit extends _Numbered implements Suit {
-  PooledSuit._(super.n);
+/// The suit `suit-<n>`. Only a numbered suit is wiped between trajectories:
+/// its processes killed and its home emptied.
+final class NumberedSuit extends _Numbered implements Suit {
+  NumberedSuit._(super.n);
 
-  /// [s] as a pooled suit; null unless it is `suit-<n>`, n from 1.
-  static PooledSuit? parse(String s) => switch (_numbered('suit', s)) {
-    final n? => PooledSuit._(n),
+  /// [s] as a numbered suit; null unless it is `suit-<n>`, n from 1.
+  static NumberedSuit? parse(String s) => switch (_numbered('suit', s)) {
+    final n? => NumberedSuit._(n),
     null => null,
   };
 
@@ -99,6 +99,6 @@ final _digits = RegExp(r'^[1-9][0-9]*$');
 int? _numbered(String prefix, String s) {
   if (!s.startsWith('$prefix-')) return null;
   final rest = s.substring(prefix.length + 1);
-  // tryParse: a run of digits too long for an int is no pool user either.
+  // tryParse: a run of digits too long for an int is no numbered user either.
   return _digits.hasMatch(rest) ? int.tryParse(rest) : null;
 }

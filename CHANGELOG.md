@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Renamed from is_pool_user_vocabulary, with `PooledLoopUser` now
+  `NumberedLoopUser` and `PooledSuit` now `NumberedSuit`. The names on the
+  wire (`loop-<n>`, `suit-<n>`, `root`) are unchanged.
+
 ## 0.2.0
 
 - `LoopUser` and `Suit` are sealed, each a pooled case (`PooledLoopUser`,
