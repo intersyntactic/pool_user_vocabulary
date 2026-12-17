@@ -1,12 +1,12 @@
-import 'package:is_pool_user_vocabulary/is_pool_user_vocabulary.dart';
+import 'package:is_trajectory_os_user_vocabulary/is_trajectory_os_user_vocabulary.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('a pool user is read back from its name', () {
+  test('a numbered user is read back from its name', () {
     expect(LoopUser.parse('loop-7')?.name, 'loop-7');
     expect(Suit.parse('suit-1')?.name, 'suit-1');
-    expect(LoopUser.parse('loop-7'), isA<PooledLoopUser>());
-    expect(Suit.parse('suit-1'), isA<PooledSuit>());
+    expect(LoopUser.parse('loop-7'), isA<NumberedLoopUser>());
+    expect(Suit.parse('suit-1'), isA<NumberedSuit>());
   });
 
   test('root is the one user, as loop user and as suit', () {
@@ -16,9 +16,9 @@ void main() {
     expect(OneUser.root.name, 'root');
   });
 
-  test('root is never a pooled user', () {
-    expect(PooledLoopUser.parse('root'), isNull);
-    expect(PooledSuit.parse('root'), isNull);
+  test('root is never a numbered user', () {
+    expect(NumberedLoopUser.parse('root'), isNull);
+    expect(NumberedSuit.parse('root'), isNull);
     expect(OneUser.parse('suit-1'), isNull);
   });
 
@@ -47,12 +47,12 @@ void main() {
     expect(Suit.parse('suit-3'), isNot(LoopUser.parse('loop-3')));
   });
 
-  test('every suit is pooled or the one user', () {
+  test('every suit is numbered or the one user', () {
     String kind(Suit suit) => switch (suit) {
-      PooledSuit() => 'pooled',
+      NumberedSuit() => 'numbered',
       OneUser() => 'one',
     };
-    expect(kind(Suit.parse('suit-2')!), 'pooled');
+    expect(kind(Suit.parse('suit-2')!), 'numbered');
     expect(kind(OneUser.root), 'one');
   });
 }
