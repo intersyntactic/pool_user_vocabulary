@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0
+
+- Every name starts with an agency: `<agency>-loop-<n>`, `<agency>-suit-<n>`.
+  `Agency.parse` takes lower-case letters and digits from a letter, at most
+  8 long, and the numbered users carry their `agency`. Breaking: a name
+  with no agency, such as `loop-3`, no longer parses.
+- Numbered users run from 1 to 999, and are built with
+  `NumberedLoopUser.of` and `NumberedSuit.of`, so the longest name stays
+  within Linux's 32 characters.
+- `ProgramDriverUser` and `FileDriverUser` name the users of a suit's
+  drivers: `<agency>-program-driver-suit-<n>`, and
+  `<agency>-program-driver-root` for root's on a one-user box.
+
 ## 0.3.0
 
 - Renamed from is_pool_user_vocabulary, with `PooledLoopUser` now

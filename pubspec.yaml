@@ -1,8 +1,9 @@
 name: is_trajectory_os_user_vocabulary
 description: >-
-  The OS users a trajectory is handed: the loop user its agent loop runs
-  as, and the suit its programs and file driver run as.
-version: 0.3.0
+  The OS users assigned to the programs that make up a trajectory, each
+  named for its agency: the loop user, the suit, and the users of the suit's
+  drivers.
+version: 0.4.0
 repository: https://github.com/intersyntactic/trajectory_os_user_vocabulary
 
 environment:
